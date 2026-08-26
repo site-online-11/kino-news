@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>МСК24 — Арбат оцепили ради «Беспринципных»</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0f13; --card:#171922; --card2:#1d2030;
+    --txt:#eef0f6; --mut:#8b90a3; --acc:#ff4757; --acc2:#ffa502;
+  }
+  *{-webkit-tap-highlight-color:transparent}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    max-width:480px; margin:0 auto; padding-bottom:64px;
+  }
+  a{color:inherit}
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(14,15,19,.85); backdrop-filter:blur(12px);
+    border-bottom:1px solid #23263310; padding:.6rem 1rem;
+  }
+  .brand{font-weight:800; font-size:1.15rem; letter-spacing:-.5px; cursor:pointer}
+  .brand span{color:var(--acc)}
+  .icon-btn{background:none; border:none; color:var(--mut); font-size:1.1rem; padding:.15rem .3rem; position:relative}
+  .icon-btn .bdot{
+    position:absolute; top:0; right:0; width:.5rem; height:.5rem;
+    background:var(--acc); border-radius:50%; border:2px solid var(--bg);
+  }
+  .searchrow{display:none; padding:.5rem 1rem .2rem}
+  .searchrow.open{display:flex; gap:.5rem}
+  .searchrow input{
+    flex:1; background:var(--card); border:1px solid #262a3a; color:var(--txt);
+    border-radius:99px; padding:.45rem .9rem; font-size:.85rem; outline:none;
+  }
+  .searchrow button{
+    background:var(--acc); border:none; color:#fff; border-radius:99px;
+    padding:.45rem .9rem; font-size:.85rem; font-weight:600;
+  }
+  .chip-scroll{display:flex; gap:.4rem; overflow-x:auto; padding:.5rem 1rem .2rem; scrollbar-width:none}
+  .chip-scroll::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; font-size:.78rem; padding:.3rem .75rem; border-radius:99px;
+    background:var(--card); color:var(--mut); border:1px solid #262a3a;
+    cursor:pointer; text-decoration:none;
+  }
+  .chip.active{background:var(--acc); color:#fff; border-color:var(--acc); font-weight:600}
+  .hero{
+    margin:.7rem 1rem 0; border-radius:18px; overflow:hidden;
+    background:var(--card); border:1px solid #232636;
+  }
+  .hero-img{position:relative; cursor:pointer}
+  .hero-img img{width:100%; height:215px; object-fit:cover; display:block}
+  .badge-live{
+    position:absolute; top:.7rem; left:.7rem;
+    background:var(--acc); color:#fff; font-size:.7rem; font-weight:700;
+    padding:.25rem .6rem; border-radius:99px; letter-spacing:.4px;
+  }
+  .badge-live .dot{
+    display:inline-block; width:.45rem; height:.45rem; border-radius:50%;
+    background:#fff; margin-right:.3rem; animation:pulse 1.2s infinite;
+  }
+  @keyframes pulse{50%{opacity:.3}}
+  .badge-time{
+    position:absolute; bottom:.7rem; right:.7rem;
+    background:rgba(0,0,0,.55); backdrop-filter:blur(6px);
+    color:#fff; font-size:.7rem; padding:.25rem .6rem; border-radius:99px;
+  }
+  .hero-body{padding:.9rem 1rem 1rem}
+  .hero-body h1{font-size:1.15rem; font-weight:800; line-height:1.3; margin:0 0 .45rem}
+  .lead-sm{color:#c3c7d6; font-size:.85rem; line-height:1.55; margin:0}
+  .spoiler-link{
+    color:var(--acc2); cursor:pointer; font-weight:600; border-bottom:1px dashed var(--acc2);
+  }
+  .spoiler-full{display:none}
+  .spoiler-full.open{display:inline}
+  .spoiler-cut.hidden{display:none}
+  .meta{display:flex; align-items:center; gap:.8rem; color:var(--mut); font-size:.74rem; margin-top:.7rem}
+  .meta i{margin-right:.25rem; color:var(--acc2)}
+  .meta .act{cursor:pointer; background:none; border:none; color:var(--mut); font-size:.74rem; padding:0}
+  .meta .act i{color:var(--acc2)}
+  .meta .act.on i{color:var(--acc)}
+  .sec-title{
+    display:flex; align-items:center; justify-content:space-between;
+    margin:1.1rem 1rem .5rem; font-size:.95rem; font-weight:700;
+  }
+  .sec-title a{color:var(--mut); font-size:.75rem; text-decoration:none}
+  .cast-scroll{display:flex; gap:.6rem; overflow-x:auto; padding:0 1rem; scrollbar-width:none}
+  .cast-scroll::-webkit-scrollbar{display:none}
+  .cast{
+    flex:0 0 108px; background:var(--card); border:1px solid #232636;
+    border-radius:14px; padding:.7rem .5rem; text-align:center; cursor:pointer;
+    transition:transform .15s;
+  }
+  .cast:active{transform:scale(.96)}
+  .cast .ava{
+    width:56px; height:56px; border-radius:50%; margin:0 auto .45rem;
+    overflow:hidden; border:2px solid var(--acc2);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; color:#fff;
+  }
+  .cast .ava img{width:100%; height:100%; object-fit:cover}
+  .cast .name{font-size:.76rem; font-weight:700; line-height:1.2}
+  .cast .role{font-size:.66rem; color:var(--mut); margin-top:.15rem}
+  .gallery{display:grid; grid-template-columns:1fr 1fr 1fr; gap:.45rem; margin:.2rem 1rem 0}
+  .gallery img{
+    width:100%; height:86px; object-fit:cover; border-radius:12px; display:block; cursor:pointer;
+    transition:opacity .15s;
+  }
+  .gallery img:active{opacity:.7}
+  .facts{margin:1rem; background:var(--card2); border:1px solid #262a3f; border-radius:16px; padding:.85rem .95rem}
+  .facts .row-f{display:flex; gap:.65rem; align-items:flex-start; padding:.4rem 0; font-size:.82rem; line-height:1.4}
+  .facts .row-f + .row-f{border-top:1px dashed #2c3048}
+  .facts i{color:var(--acc2); font-size:1rem; margin-top:.1rem}
+  .facts b{color:var(--txt)}
+  .facts span{color:var(--mut)}
+  .facts a{color:var(--acc2)}
+  .navbot{
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:480px; z-index:30;
+    background:rgba(20,22,30,.92); backdrop-filter:blur(14px);
+    border-top:1px solid #232636;
+    display:flex; justify-content:space-around; padding:.5rem 0 calc(.5rem + env(safe-area-inset-bottom));
+  }
+  .navbot a{color:var(--mut); text-align:center; font-size:.62rem; text-decoration:none; line-height:1}
+  .navbot a i{display:block; font-size:1.25rem; margin-bottom:.2rem}
+  .navbot a.on{color:var(--acc)}
+  /* Лайтбокс */
+  .lightbox{
+    position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.92);
+    display:none; align-items:center; justify-content:center; flex-direction:column;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:94vw; max-height:74vh; border-radius:12px}
+  .lb-cap{color:var(--mut); font-size:.8rem; margin-top:.7rem}
+  .lb-nav{display:flex; gap:2.2rem; margin-top:.8rem}
+  .lb-nav button{
+    background:var(--card); border:1px solid #333850; color:#fff;
+    width:44px; height:44px; border-radius:50%; font-size:1.1rem;
+  }
+  .lb-close{
+    position:absolute; top:1rem; right:1rem; background:var(--card);
+    border:1px solid #333850; color:#fff; width:40px; height:40px; border-radius:50%;
+  }
+  /* Модалка персоны */
+  .modal-content{background:var(--card); color:var(--txt); border:1px solid #2a2e44; border-radius:18px}
+  .modal-header{border-bottom:1px solid #262a3f}
+  .modal-footer{border-top:1px solid #262a3f}
+  .person-photo{width:100%; height:230px; object-fit:cover; border-radius:12px}
+  .btn-kp{background:#ff6600; border:none; color:#fff; font-weight:700}
+  .btn-kp:hover{background:#e65c00; color:#fff}
+  /* Комментарии */
+  .comments{margin:0 1rem 1rem; background:var(--card); border:1px solid #232636; border-radius:16px; padding:.85rem .95rem}
+  .comments h6{font-size:.9rem; font-weight:700; margin-bottom:.6rem}
+  .cmt{font-size:.8rem; padding:.45rem 0; border-top:1px dashed #2c3048}
+  .cmt b{color:var(--acc2); font-size:.75rem}
+  .cmt p{margin:.15rem 0 0; color:#c3c7d6}
+  .cmt-form{display:flex; gap:.5rem; margin-top:.6rem}
+  .cmt-form input{
+    flex:1; background:var(--card2); border:1px solid #262a3a; color:var(--txt);
+    border-radius:99px; padding:.4rem .85rem; font-size:.8rem; outline:none;
+  }
+  .cmt-form button{background:var(--acc); border:none; color:#fff; border-radius:99px; padding:.4rem .8rem; font-size:.85rem}
+  .toast-mini{
+    position:fixed; bottom:76px; left:50%; transform:translateX(-50%);
+    background:#2a2e44; color:#fff; font-size:.8rem; padding:.5rem 1rem;
+    border-radius:99px; z-index:90; opacity:0; transition:opacity .25s; pointer-events:none;
+    white-space:nowrap;
+  }
+  .toast-mini.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- Шапка -->
+<div class="topbar d-flex align-items-center justify-content-between">
+  <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">МСК<span>24</span></div>
+  <div class="d-flex align-items-center gap-2">
+    <button class="icon-btn" onclick="toggleSearch()" title="Поиск"><i class="bi bi-search"></i></button>
+    <button class="icon-btn" onclick="notifClick(this)" title="Уведомления"><i class="bi bi-bell"></i><span class="bdot"></span></button>
+  </div>
+</div>
+
+<!-- Поиск -->
+<div class="searchrow" id="searchRow">
+  <input id="searchInput" type="text" placeholder="Поиск по новостям…" onkeydown="if(event.key==='Enter')doSearch()">
+  <button onclick="doSearch()">Найти</button>
+</div>
+
+<!-- Рубрики -->
+<div class="chip-scroll">
+  <span class="chip active" onclick="window.scrollTo({top:0,behavior:'smooth'})">Главное</span>
+  <a class="chip" href="https://www.m24.ru/news/gorod" target="_blank" rel="noopener">Город</a>
+  <a class="chip" href="https://www.m24.ru/news/shou-biznes" target="_blank" rel="noopener">Шоу-бизнес</a>
+  <a class="chip" href="https://www.kinopoisk.ru/lists/movies/series-top250/" target="_blank" rel="noopener">Кино</a>
+  <a class="chip" href="https://www.m24.ru/news/transport" target="_blank" rel="noopener">Транспорт</a>
+</div>
+
+<!-- Главная новость -->
+<article class="hero">
+  <div class="hero-img" onclick="openLB(0)">
+    <img src="Arbat.jpg" alt="Оцепленный Арбат во время съёмок">
+    <div class="badge-live"><span class="dot"></span>СЪЁМКИ</div>
+    <div class="badge-time"><i class="bi bi-clock"></i> 24 августа, 14:20</div>
+  </div>
+  <div class="hero-body">
+    <h1>Арбат перекрыли ради нового сезона «Беспринципных»</h1>
+    <p class="lead-sm">
+      Днём 24 августа большую часть Арбата оцепили под съёмки нового сезона
+      сериала <a href="https://www.kinopoisk.ru/series/1391556/" target="_blank" rel="noopener" style="color:var(--acc2)">«Беспринципные»</a>.
+      Пешеходов пускают по обходным переулкам, у площадки дежурит охрана и техника
+      съёмочной группы. По инсайдам, в эпизодах на Арбате задействованы Дима Билан,
+      Влад&nbsp;А4 и Анна Михеева (Hofmannita).
+      <span class="spoiler-cut" id="cut1">По словам актёра, которого в 2024 году звали играть антагониста сериала — Кай<span class="spoiler-link" onclick="openSpoiler()">…&nbsp;читать</span></span><span class="spoiler-full" id="full1">… По словам актёра, который играет антагониста сериала — Кая Патрушева, — сцены на Арбате станут «самыми масштабными за все сезоны»: перекрытие согласовывали несколько недель, а массовку набирали прямо из числа прохожих. Патрушев добавил, что его персонаж «сильно удивит» зрителей, знакомых с прошлыми сезонами. <span class="spoiler-link" onclick="closeSpoiler()">свернуть</span></span>
+    </p>
+    <div class="meta">
+      <span><i class="bi bi-geo-alt-fill"></i>Арбат, Москва</span>
+      <span><i class="bi bi-eye-fill"></i>48,3 тыс.</span>
+      <button class="act" onclick="document.getElementById('comments').scrollIntoView({behavior:'smooth'})"><i class="bi bi-chat-fill"></i>612</button>
+      <button class="act ms-auto" id="bmBtn" onclick="toggleBm()" title="В закладки"><i class="bi bi-bookmark"></i></button>
+      <button class="act" onclick="shareNews()" title="Поделиться"><i class="bi bi-share"></i></button>
+    </div>
+  </div>
+</article>
+
+<!-- Кастинг -->
+<div class="sec-title">По инсайдам, в кадре
+  <a href="https://www.kinopoisk.ru/series/1391556/cast/" target="_blank" rel="noopener">все персоны <i class="bi bi-chevron-right"></i></a>
+</div>
+<div class="cast-scroll">
+  <div class="cast" onclick="openPerson('bilan')">
+    <div class="ava"><img src="Bilan.jpeg" alt="Дима Билан"></div>
+    <div class="name">Дима Билан</div>
+    <div class="role">певец</div>
+  </div>
+  <div class="cast" onclick="openPerson('a4')">
+    <div class="ava"><img src="A4.jpeg" alt="Влад А4"></div>
+    <div class="name">Влад А4</div>
+    <div class="role">блогер</div>
+  </div>
+  <div class="cast" onclick="openPerson('hof')">
+    <div class="ava"><img src="Hofmannita.jpeg" alt="Анна Михеева"></div>
+    <div class="name">Анна Михеева</div>
+    <div class="role">Hofmannita</div>
+  </div>
+  <a class="cast text-decoration-none" href="https://www.kinopoisk.ru/series/1391556/cast/" target="_blank" rel="noopener">
+    <div class="ava" style="background:linear-gradient(135deg,#2ed573,#148f4b)">+</div>
+    <div class="name">Основной каст</div>
+    <div class="role">на Кинопоиске</div>
+  </a>
+</div>
+
+<!-- Мини-галерея -->
+<div class="sec-title">С места событий
+  <a href="https://www.m24.ru/fotogalerei" target="_blank" rel="noopener">все фото <i class="bi bi-chevron-right"></i></a>
+</div>
+<div class="gallery">
+  <img src="FromScene4.JPG" alt="Кадр с площадки 1" onclick="openLB(1)">
+  <img src="FromScene2.jpeg" alt="Кадр с площадки 2" onclick="openLB(2)">
+  <img src="FromScene3.jpeg" alt="Кадр с площадки 3" onclick="openLB(3)">
+</div>
+
+<!-- Коротко -->
+<div class="facts">
+  <div class="row-f"><i class="bi bi-cone-striped"></i><div><b>Оцепление</b> — <span>перекрыта большая часть улицы, проход через переулки</span></div></div>
+  <div class="row-f"><i class="bi bi-camera-reels"></i><div><b>Проект</b> — <span>новый сезон сериала</span> <a href="https://www.kinopoisk.ru/series/1391556/" target="_blank" rel="noopener">«Беспринципные»</a></div></div>
+  <div class="row-f"><i class="bi bi-incognito"></i><div><b>Источник</b> — <span>инсайды со съёмочной площадки, официально не подтверждено</span></div></div>
+</div>
+
+<!-- Комментарии -->
+<div class="comments" id="comments">
+  <h6><i class="bi bi-chat-dots" style="color:var(--acc2)"></i> Комментарии</h6>
+  <div id="cmtList">
+    <div class="cmt"><b>arbat_local</b><p>Час стояла, ждала пока пропустят к дому. Зато Билана видела 😄</p></div>
+    <div class="cmt"><b>serial_fan77</b><p>если Хофманита рил будет в касте - это будет самый крутой сезон</p></div>
+  </div>
+  <div class="cmt-form">
+    <input id="cmtInput" type="text" placeholder="Написать комментарий…" onkeydown="if(event.key==='Enter')addCmt()">
+    <button onclick="addCmt()"><i class="bi bi-send"></i></button>
+  </div>
+</div>
+
+<!-- Нижняя навигация -->
+<nav class="navbot">
+  <a href="#" class="on" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><i class="bi bi-house-door-fill"></i>Лента</a>
+  <a href="https://www.m24.ru/" target="_blank" rel="noopener"><i class="bi bi-compass"></i>Сюжеты</a>
+  <a href="https://www.m24.ru/video" target="_blank" rel="noopener"><i class="bi bi-play-circle"></i>Видео</a>
+  <a href="https://www.kinopoisk.ru/" target="_blank" rel="noopener"><i class="bi bi-person"></i>Профиль</a>
+</nav>
+
+<!-- Лайтбокс -->
+<div class="lightbox" id="lb">
+  <button class="lb-close" onclick="closeLB()"><i class="bi bi-x-lg"></i></button>
+  <img id="lbImg" src="" alt="Фото">
+  <div class="lb-cap" id="lbCap"></div>
+  <div class="lb-nav">
+    <button onclick="stepLB(-1)"><i class="bi bi-chevron-left"></i></button>
+    <button onclick="stepLB(1)"><i class="bi bi-chevron-right"></i></button>
+  </div>
+</div>
+
+<!-- Модалка персоны -->
+<div class="modal fade" id="personModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header py-2">
+        <h6 class="modal-title" id="pmName"></h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img id="pmPhoto" class="person-photo mb-2" src="" alt="">
+        <p id="pmDesc" style="font-size:.85rem;color:#c3c7d6;margin:0"></p>
+      </div>
+      <div class="modal-footer py-2">
+        <a id="pmLink" class="btn btn-kp btn-sm w-100" href="#" target="_blank" rel="noopener">
+          <i class="bi bi-film"></i> Профиль на Кинопоиске
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-mini" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ---------- Тост ---------- */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ---------- Поиск ---------- */
+function toggleSearch(){
+  const r = document.getElementById('searchRow');
+  r.classList.toggle('open');
+  if(r.classList.contains('open')) document.getElementById('searchInput').focus();
+}
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim();
+  if(!q){ toast('Введите запрос'); return; }
+  // локального архива нет — ищем на Москва 24
+  window.open('https://www.m24.ru/search?q=' + encodeURIComponent(q), '_blank');
+}
+
+/* ---------- Уведомления ---------- */
+function notifClick(btn){
+  const dot = btn.querySelector('.bdot');
+  if(dot) dot.remove();
+  toast('Новых уведомлений: 1 — вы уже читаете эту новость 😉');
+}
+
+/* ---------- Спойлер про Кая ---------- */
+function openSpoiler(){
+  document.getElementById('cut1').classList.add('hidden');
+  document.getElementById('full1').classList.add('open');
+}
+function closeSpoiler(){
+  document.getElementById('full1').classList.remove('open');
+  document.getElementById('cut1').classList.remove('hidden');
+}
+
+/* ---------- Закладка ---------- */
+function toggleBm(){
+  const b = document.getElementById('bmBtn');
+  const i = b.querySelector('i');
+  const on = b.classList.toggle('on');
+  i.className = on ? 'bi bi-bookmark-fill' : 'bi bi-bookmark';
+  try{ localStorage.setItem('msk24_bm', on ? '1' : '0'); }catch(e){}
+  toast(on ? 'Сохранено в закладки' : 'Убрано из закладок');
+}
+try{
+  if(localStorage.getItem('msk24_bm')==='1'){
+    const b=document.getElementById('bmBtn');
+    b.classList.add('on');
+    b.querySelector('i').className='bi bi-bookmark-fill';
+  }
+}catch(e){}
+
+/* ---------- Поделиться ---------- */
+async function shareNews(){
+  const data = {
+    title: 'МСК24: Арбат перекрыли ради «Беспринципных»',
+    text: 'Арбат оцепили 24 августа под съёмки нового сезона «Беспринципных». По инсайдам — Билан, Влад А4 и Hofmannita.',
+    url: 'https://www.kinopoisk.ru/series/1391556/'
+  };
+  if(navigator.share){
+    try{ await navigator.share(data); }catch(e){}
+  } else {
+    try{
+      await navigator.clipboard.writeText(data.text + ' ' + data.url);
+      toast('Текст новости скопирован');
+    }catch(e){
+      window.open(data.url, '_blank');
+    }
+  }
+}
+
+/* ---------- Лайтбокс ---------- */
+const lbItems = [
+  {src:'Arbat.jpg',       cap:'Оцепленный Арбат, 24 августа'},
+  {src:'FromScene4.JPG',  cap:'С площадки: подготовка кадра'},
+  {src:'FromScene2.jpeg', cap:'С площадки: техника съёмочной группы'},
+  {src:'FromScene3.jpeg', cap:'С площадки: между дублями'}
+];
+let lbIdx = 0;
+function renderLB(){
+  document.getElementById('lbImg').src = lbItems[lbIdx].src;
+  document.getElementById('lbCap').textContent = (lbIdx+1)+' / '+lbItems.length+' — '+lbItems[lbIdx].cap;
+}
+function openLB(i){ lbIdx = i; renderLB(); document.getElementById('lb').classList.add('open'); }
+function closeLB(){ document.getElementById('lb').classList.remove('open'); }
+function stepLB(d){ lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; renderLB(); }
+document.getElementById('lb').addEventListener('click', e=>{ if(e.target.id==='lb') closeLB(); });
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('lb').classList.contains('open')) return;
+  if(e.key==='Escape') closeLB();
+  if(e.key==='ArrowLeft') stepLB(-1);
+  if(e.key==='ArrowRight') stepLB(1);
+});
+
+/* ---------- Персоны ---------- */
+const persons = {
+  bilan: {
+    name:'Дима Билан', photo:'Bilan.jpeg',
+    desc:'Певец, двукратный участник и победитель «Евровидения-2008». По инсайдам, в новом сезоне появится в камео-роли самого себя.',
+    link:'https://www.kinopoisk.ru/name/532501/'
+  },
+  a4: {
+    name:'Влад А4', photo:'A4.jpeg',
+    desc:'Блогер, один из самых популярных YouTube-авторов СНГ. По слухам со съёмочной площадки — дебютирует в игровом сериале.',
+    link:'https://www.kinopoisk.ru/index.php?kp_query=%D0%92%D0%BB%D0%B0%D0%B4%20%D0%904'
+  },
+  hof: {
+    name:'Анна Михеева (Hofmannita)', photo:'Hofmannita.jpeg',
+    desc:'Певица и автор песен. Инсайдеры утверждают, что она задействована в музыкальном эпизоде нового сезона на Арбате.',
+    link:'https://www.kinopoisk.ru/index.php?kp_query=Hofmannita'
+  }
+};
+function openPerson(id){
+  const p = persons[id];
+  document.getElementById('pmName').textContent = p.name;
+  const ph = document.getElementById('pmPhoto');
+  ph.src = p.photo; ph.alt = p.name;
+  document.getElementById('pmDesc').textContent = p.desc;
+  document.getElementById('pmLink').href = p.link;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('personModal')).show();
+}
+
+/* ---------- Комментарии ---------- */
+const CMT_KEY = 'msk24_comments';
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function loadCmts(){
+  try{
+    const arr = JSON.parse(localStorage.getItem(CMT_KEY) || '[]');
+    for(const c of arr) appendCmt(c, false);
+  }catch(e){}
+}
+function appendCmt(text, save){
+  const div = document.createElement('div');
+  div.className = 'cmt';
+  div.innerHTML = '<b>вы</b><p>' + esc(text) + '</p>';
+  document.getElementById('cmtList').appendChild(div);
+  if(save){
+    try{
+      const arr = JSON.parse(localStorage.getItem(CMT_KEY) || '[]');
+      arr.push(text);
+      localStorage.setItem(CMT_KEY, JSON.stringify(arr));
+    }catch(e){}
+  }
+}
+function addCmt(){
+  const inp = document.getElementById('cmtInput');
+  const v = inp.value.trim();
+  if(!v){ toast('Пустой комментарий'); return; }
+  appendCmt(v, true);
+  inp.value = '';
+  toast('Комментарий добавлен');
+}
+loadCmts();
+</script>
+</body>
+</html>
